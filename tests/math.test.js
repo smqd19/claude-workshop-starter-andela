@@ -20,8 +20,14 @@ assert(divide(7, 2) === 3.5, 'divide(7, 2) should equal 3.5');
 
 console.log('  Input Validation Tests:');
 
-// Division by zero is caught at the route level, but divide() itself returns Infinity
-assert(!Number.isFinite(divide(10, 0)), 'divide(10, 0) returns non-finite (caught by route)');
+// divide() throws on division by zero (defense in depth — route also checks)
+let threwOnZero = false;
+try { divide(10, 0); } catch (e) { threwOnZero = true; }
+assert(threwOnZero, 'divide(10, 0) should throw an error');
+
+// Additional divide edge cases
+assert(divide(0, 5) === 0, 'divide(0, 5) should equal 0');
+assert(divide(-10, 2) === -5, 'divide(-10, 2) should equal -5');
 
 // validateNumericInput rejects bad inputs
 assert(validateNumericInput(Infinity).valid === false, 'rejects Infinity');
